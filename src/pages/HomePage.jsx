@@ -11,8 +11,8 @@ const HomePage = () => {
     },
     {
       number: "Question 2",
-      title: "Coming Soon",
-      desc: "The next debugging challenge will appear here once you've completed Q1.",
+      title: "Travel Booking & Coupons",
+      desc: "Book a trip, navigate to checkout, and implement the missing coupon feature — fetching, rendering, selecting, and applying discounts.",
       path: "/q2",
     },
   ];
