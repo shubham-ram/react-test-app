@@ -42,19 +42,14 @@ const SearchBar = () => {
         showDropdown,
         handleSelect,
         closeDropdown,
-        value
     } = useDestinationSearch();
 
     // Close dropdown when clicking outside the search bar
     useEffect(() => {
         const handleClickOutside = (event) => {
-
-            if (wrapperRef.current && wrapperRef.current.contains(event.target)) {
-                console.log("in wrapper")
-            } else {
+            if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
                 closeDropdown();
             }
-
         };
 
         document.addEventListener("mousedown", handleClickOutside);
@@ -66,7 +61,6 @@ const SearchBar = () => {
 
     return (
         <div className={styles.wrapper} ref={wrapperRef}>
-            <p>{value}</p>
             <div className={styles.inputWrapper}>
                 {isLoading ? <LoadingSpinner /> : <SearchIcon />}
                 <input
@@ -86,13 +80,11 @@ const SearchBar = () => {
                         <>
                             <div className={styles.dropdownHeader}>Suggestions</div>
                             {results.map((destination) => (
-                                <div
+                                <button
                                     key={destination.id}
                                     className={styles.dropdownItem}
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleSelect(destination)
-                                    }}
+                                    onClick={() => handleSelect(destination)}
+                                    type="button"
                                 >
                                     <div className={styles.dropdownIcon}>
                                         {destination.emoji}
@@ -105,12 +97,12 @@ const SearchBar = () => {
                                             {destination.country}
                                         </span>
                                     </div>
-                                </div>
+                                </button>
                             ))}
                         </>
                     ) : (
                         <div className={styles.noResults}>
-                            No destinations found for "{query}"
+                            No destinations found for &quot;{query}&quot;
                         </div>
                     )}
                 </div>

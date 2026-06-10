@@ -11,9 +11,13 @@ const useDestinationSearch = () => {
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [value, setValue] = useState('')
+  const [selectedDestination, setSelectedDestination] = useState(null);
 
   useEffect(() => {
+    if (selectedDestination && query === selectedDestination.name) {
+      return;
+    }
+
     if (!query.trim()) {
       setResults([]);
       setShowDropdown(false);
@@ -43,31 +47,33 @@ const useDestinationSearch = () => {
       clearTimeout(debounceTimer);
       source.cancel("New search initiated");
     };
-  }, [query]);
+  }, [query, selectedDestination]);
 
   const closeDropdown = useCallback(() => {
     setShowDropdown(false);
   }, []);
 
   const handleSelect = useCallback((destination) => {
-    console.log("des >>", destination)
-    setQuery('');
-    setValue(destination.name)
+    setQuery(destination.name);
+    setSelectedDestination(destination);
     setResults([]);
-    closeDropdown();
+    setShowDropdown(false);
   }, []);
 
-
+  const handleQueryChange = useCallback((value) => {
+    setQuery(value);
+    setSelectedDestination(null);
+  }, []);
 
   return {
     query,
-    setQuery,
+    setQuery: handleQueryChange,
     results,
     isLoading,
     showDropdown,
     handleSelect,
     closeDropdown,
-    value
+    selectedDestination
   };
 };
 
