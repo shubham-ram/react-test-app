@@ -1,39 +1,53 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import "./App.css";
+import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import Q1Page from "./pages/Q1Page";
+import styles from "./App.module.css";
+import "./index.css";
 
-function App() {
-	const [count, setCount] = useState(0);
+const App = () => {
+  return (
+    <BrowserRouter>
+      <div className={styles.layout}>
+        <nav className={styles.navbar}>
+          <NavLink to="/" className={styles.brand}>
+            <span>Wanderlust</span> Lab
+          </NavLink>
+          <ul className={styles.links}>
+            <li>
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) =>
+                  `${styles.link} ${isActive ? styles.linkActive : ""}`
+                }
+              >
+                Home
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/q1"
+                className={({ isActive }) =>
+                  `${styles.link} ${isActive ? styles.linkActive : ""}`
+                }
+              >
+                Q1
+              </NavLink>
+            </li>
+          </ul>
+        </nav>
 
-	return (
-		<>
-			<div>
-				<a href="https://vite.dev" target="_blank">
-					<img src={viteLogo} className="logo" alt="Vite logo" />
-				</a>
-				<a href="https://react.dev" target="_blank">
-					<img
-						src={reactLogo}
-						className="logo react"
-						alt="React logo"
-					/>
-				</a>
-			</div>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/q1" element={<Q1Page />} />
+        </Routes>
 
-			<h1>Vite + React</h1>
-			<div className="card">
-				<button onClick={() => setCount((count) => count + 1)}>
-					count is {count}
-				</button>
-				<p>This is shubham. testing vercel deployement</p>
-				<p>second commit to test CICD</p>
-			</div>
-			<p className="read-the-docs">
-				Click on the Vite and React logos to learn more
-			</p>
-		</>
-	);
-}
+        <footer className={styles.footer}>
+          © 2026 Wanderlust Lab · React Debugging Practice
+        </footer>
+      </div>
+    </BrowserRouter>
+  );
+};
 
 export default App;
